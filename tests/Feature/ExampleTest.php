@@ -7,6 +7,8 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      *
@@ -17,5 +19,8 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertSee('href="/frontend/styles/main.css"', false);
+        $response->assertSee('href="/login"', false);
+        $response->assertSee('href="/register"', false);
     }
 }

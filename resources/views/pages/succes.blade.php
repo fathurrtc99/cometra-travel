@@ -7,7 +7,7 @@
 <main>
     <div class="section-success d-flex align-items-center">
       <div class="col text-center">
-        <img src="{{ url('/frontend/images/icon-Success.png') }}" alt="">
+        <img src="/frontend/images/icon-Success.png" alt="">
         <h1>Yeay! Success</h1>
           <p>We've sent you E-mail for trip instruction
             <br> please read it well</p>

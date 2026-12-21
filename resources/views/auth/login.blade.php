@@ -5,7 +5,7 @@
 @section('content')
 <main class="section d-flex bg-white">
     <div class="background-form">
-        <img src="{{ url('frontend/images/bg-form.png')}}" alt="" class="background-form">
+        <img src="/frontend/images/bg-form.png" alt="" class="background-form">
     </div>
         <div class="section-form">
             <div class="form-login text-center">
@@ -14,12 +14,12 @@
                 <h4 class="text-muted">{{ __('Please login to your account')}}</h4>
               <div class="card card-lgn border-light bg-white">
                 <div class="card-body card-form">
-                    <form method="post" action="{{ route('login')}}" class="form-page" style="max-width:600px;margin:auto">
+                    <form method="post" action="{{ route('login', [], false) }}" class="form-page" style="max-width:600px;margin:auto">
                       @csrf
                       <div class="input-container">
                         <i class="fa fa-user icon"></i>
-                        <input class="input-field @error('email') is-invalid @enderror" type="text" placeholder="Your email" name="email" value="{{ old('email')}}" required autocomplete="email" autofocus>
-                        @error('email')
+                        <input class="input-field @error('login') is-invalid @enderror" type="text" placeholder="Email atau username" name="login" value="{{ old('login')}}" required autocomplete="username" autofocus>
+                        @error('login')
                             <span class="invalid-feedback" role="alert">
                                 <strong>{{ $message }}</strong>
                             </span>
@@ -44,9 +44,9 @@
 
                     <div class="forgot-text text-center">
                   @if (Route::has('password.request'))
-                      <h3>{{ __('Dont have an account? ') }}<a href="{{ route('register')}}">{{ __('Register')}}</a></h3>
+                      <h3>{{ __('Dont have an account? ') }}<a href="{{ route('register', [], false) }}">{{ __('Register')}}</a></h3>
                       <h3>{{__('or')}}</h3>
-                      <h3><a href="{{ route('password.request') }}">{{ __('Forgot Password?') }}</a></h3>
+                      <h3><a href="{{ route('password.request', [], false) }}">{{ __('Forgot Password?') }}</a></h3>
                   @endif
                     </div>
                 </div>
@@ -56,4 +56,9 @@
    </main>
 @endsection
 @push('addon-script')
+    @if (session('login_error'))
+        <script>
+            window.alert(@json(session('login_error')));
+        </script>
+    @endif
 @endpush

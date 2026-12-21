@@ -25,15 +25,38 @@
               <h1>{{ $item->title }}</h1>
                 <p>{{ $item->location }}</p>
 
-                @if ($item->galleries->count())
+              @php
+                $galleryImages = $item->galleries
+                    ->filter(function ($gallery) {
+                        return Storage::disk('public')->exists($gallery->image);
+                    })
+                    ->map(function ($gallery) {
+                        return Storage::url($gallery->image);
+                    })
+                    ->values()
+                    ->toBase();
+
+                foreach (range(1, 4) as $imageNumber) {
+                    if ($galleryImages->count() >= 4) {
+                        break;
+                    }
+
+                    $fallbackImage = asset('frontend/images/Popular'.$imageNumber.'.jpg');
+                    if (!$galleryImages->contains($fallbackImage)) {
+                        $galleryImages->push($fallbackImage);
+                    }
+                }
+              @endphp
+
+              @if ($galleryImages->count())
                 <div class="gallery">
                     <div class="xzoom-container">
-                      <img src="{{ Storage::url($item->galleries->first()->image) }}" class="xzoom" id="xzoom-default" xoriginal="{{ Storage::url($item->galleries->first()->image) }}">
+                    <img src="{{ $galleryImages->first() }}" class="xzoom" id="xzoom-default" xoriginal="{{ $galleryImages->first() }}">
                     </div>
                     <div class="xzoom-thumbs">
-                      @foreach ($item->galleries as $gallery)
-                      <a href="{{ Storage::url($gallery->image) }}" >
-                        <img src="{{ Storage::url($gallery->image) }}" class="xzoom-gallery" width="128" xpreview="{{ Storage::url($gallery->image) }}">
+                    @foreach ($galleryImages as $galleryImage)
+                    <a href="{{ $galleryImage }}" >
+                      <img src="{{ $galleryImage }}" class="xzoom-gallery" width="128" xpreview="{{ $galleryImage }}">
                       </a>
                       @endforeach
 
@@ -47,7 +70,7 @@
               <div class="features row">
                 <div class="col-md-4 pb-1" >
                   <div class="description">
-                    <img src="{{ url('frontend/images/icon-event.png') }}" alt="" class="featured-image">
+                    <img src="/frontend/images/icon-event.png" alt="" class="featured-image">
                     <div class="description">
                     <h3>Featured Events</h3>
                       <p>{{ $item->featured_event }}</p>
@@ -56,7 +79,7 @@
                 </div>
                 <div class="col-md-4 pb-1 border-left">
                   <div class="description">
-                    <img src="{{ url('frontend/images/icon-language.png')}}" alt="" class="featured-image">
+                    <img src="/frontend/images/icon-language.png" alt="" class="featured-image">
                     <div class="description">
                     <h3>Languages</h3>
                       <p>{{ $item->language }}</p>
@@ -65,7 +88,7 @@
                 </div>
                 <div class="col-md-4 pb-1 border-left">
                   <div class="description">
-                    <img src="{{ url('frontend/images/icon-food.png')}}" alt="" class="featured-image">
+                    <img src="/frontend/images/icon-food.png" alt="" class="featured-image">
                    <div class="description">
                     <h3>Food</h3>
                       <p>{{ $item->foods }}</p>
@@ -78,18 +101,18 @@
               <div class="card card-details card-right py-5 ">
                 <h2>Members are going</h2>
                 <div class="members my-2">
-                  <img src="{{ url('/frontend/images/members1.png')}}" class="members-image mr-1">
-                  <img src="{{ url('/frontend/images/members2.png')}}" class="members-image mr-1">
-                  <img src="{{ url('/frontend/images/members3.png')}}" class="members-image mr-1">
-                  <img src="{{ url('/frontend/images/members4.png')}}" class="members-image mr-1">
-                  <img src="{{ url('/frontend/images/members5.png')}}" class="members-image mr-1">
+                  <img src="/frontend/images/members1.png" class="members-image mr-1">
+                  <img src="/frontend/images/members2.png" class="members-image mr-1">
+                  <img src="/frontend/images/members3.png" class="members-image mr-1">
+                  <img src="/frontend/images/members4.png" class="members-image mr-1">
+                  <img src="/frontend/images/members5.png" class="members-image mr-1">
                 </div>
                 <hr />
                 <h2>Trip Information</h2>
                 <table class="trip-informations">
                   <tr>
                     <th width="50%">Date Of Departure</th>
-                      <td width="50%" class="text-right">{{ \Carbon\Carbon::create($item->date_of_departure)->format('F n, Y')}}</td>
+                      <td width="50%" class="text-right">{{ \Carbon\Carbon::parse($item->departured_date)->format('F j, Y')}}</td>
                   </tr>
                   <tr>
                     <th width="50%">Duration</th>
@@ -116,7 +139,7 @@
                     </form>
                 @endauth
                 @guest
-                <a href="{{ route('register') }}" class="btn btn-block btn-join-now mt-3 py-2">
+                <a href="{{ route('register', [], false) }}" class="btn btn-block btn-join-now mt-3 py-2">
                     Register to Join
                   </a>
                 @endguest
@@ -129,11 +152,11 @@
 @endsection
 
 @push('prepend-style')
-    <link rel="stylesheet" href="{{ url('frontend/libraries/xzoom/xzoom.css')}}">
+    <link rel="stylesheet" href="/frontend/libraries/xzoom/xzoom.css">
 @endpush
 
 @push('addon-script')
-<script src="{{ url('frontend/libraries/xzoom/xzoom.min.js')}}"></script>
+<script src="/frontend/libraries/xzoom/xzoom.min.js"></script>
 <script>
   $(document).ready(function() {
     $('.xzoom, .xzoom-gallery').xzoom({

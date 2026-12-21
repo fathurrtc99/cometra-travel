@@ -46,7 +46,7 @@ class TravelPackageController extends Controller
         $data['slug'] = Str::slug($request->title);
 
         TravelPackage::create($data);
-        return redirect()->route('travel-package.index');
+        return redirect(route('travel-package.index', [], false));
     }
 
     /**
@@ -91,7 +91,7 @@ class TravelPackageController extends Controller
 
         $item->update($data);
 
-        return redirect()->route('travel-package.index');
+        return redirect(route('travel-package.index', [], false));
     }
 
     /**
@@ -105,7 +105,7 @@ class TravelPackageController extends Controller
         $item = TravelPackage::findOrFail($id);
         $item->delete();
 
-        return redirect()->route('travel-package.index');
+        return redirect(route('travel-package.index', [], false));
 
     }
 }

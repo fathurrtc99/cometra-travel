@@ -6,7 +6,7 @@
 
 <main class="section d-flex bg-white">
     <div class="background-form">
-        <img src="{{ url('frontend/images/bg-form.png')}}" alt="" class="background-form">
+        <img src="/frontend/images/bg-form.png" alt="" class="background-form">
     </div>
 
         <div class="section-form">

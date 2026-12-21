@@ -71,11 +71,11 @@
                                 {{ $detail->is_visa ? '30 Days' : 'N/A' }}
                             </td>
                             <td class="align-middle">
-                                {{ \Carbon\Carbon::createFromDate($detail->doe_passport) > \Carbon\Carbon::now() ? 'Active' : 'Inactive' }}
+                                {{ \Carbon\Carbon::parse($detail->doe_passport)->isFuture() ? 'Active' : 'Inactive' }}
                             </td>
                             <td class="align-middle">
                                 <a href="{{ route('checkout-remove', $detail->id) }}">
-                                    <img src="{{ url('frontend/images/ic_remove.png') }}" alt="" />
+                                    <img src="/frontend/images/ic_remove.png" alt="" />
                                 </a>
                             </td>
                         </tr>
@@ -193,7 +193,7 @@
                     </p>
                       <div class="bank">
                         <div class="bank-item pb-3">
-                          <img src="{{url('/frontend/images/CardCre.png') }}" alt="" class="bank-image">
+                          <img src="/frontend/images/CardCre.png" alt="" class="bank-image">
                             <div class="description">
                               <h3>COMETRA.ID</h3>
                                 <p>0880 8732 8834
@@ -205,7 +205,7 @@
                       </div>
                       <div class="bank">
                         <div class="bank-item pb-3">
-                          <img src="{{ url('/frontend/images/CardCre.png') }}" alt="" class="bank-image">
+                          <img src="/frontend/images/CardCre.png" alt="" class="bank-image">
                             <div class="description">
                               <h3>COMETRA.ID</h3>
                                 <p>0832 9983 5543
@@ -236,18 +236,18 @@
 @endsection
 
 @push('prepend-style')
-<link rel="stylesheet" href="{{ url('frontend/libraries/combined/css/gijgo.min.css') }}">
+<link rel="stylesheet" href="/frontend/libraries/combined/css/gijgo.min.css">
 @endpush
 
 @push('addon-script')
-<script src="{{ url('frontend/libraries/combined/js/gijgo.min.js') }}"></script>
+<script src="/frontend/libraries/combined/js/gijgo.min.js"></script>
 <script>
   $(document).ready(function() {
     $('.datepicker').datepicker({
       format: 'yyyy-mm-dd',
       uiLibrary: 'bootstrap4',
       icons : {
-        rightIcon : '<img src="{{ url('frontend/images/Calendar.png') }}"/>'
+        rightIcon : '<img src="/frontend/images/Calendar.png"/>'
       }
     })
 

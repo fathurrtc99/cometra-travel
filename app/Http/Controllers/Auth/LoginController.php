@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
@@ -27,6 +29,31 @@ class LoginController extends Controller
      */
     protected $redirectTo = '/';
 
+    public function username()
+    {
+        return 'login';
+    }
+
+    protected function credentials(Request $request)
+    {
+        $identifier = $request->input($this->username());
+        $user = User::where('email', $identifier)
+            ->orWhere('username', $identifier)
+            ->first();
+
+        return [
+            'email' => $user ? $user->email : $identifier,
+            'password' => $request->input('password'),
+        ];
+    }
+
+    protected function sendFailedLoginResponse(Request $request)
+    {
+        return redirect()->back()
+            ->withInput($request->only($this->username(), 'remember'))
+            ->with('login_error', 'Username atau password salah.');
+    }
+
     /**
      * Create a new controller instance.
      *
@@ -35,5 +62,10 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
+    }
+
+    protected function loggedOut(Request $request)
+    {
+        return redirect('/login');
     }
 }

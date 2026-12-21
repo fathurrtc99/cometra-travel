@@ -5,12 +5,12 @@
 @section('content')
 <main class="section d-flex bg-white">
     <div class="background-form">
-        <img src="{{ url('frontend/images/bg-form.png')}}" alt="" class="background-form">
+        <img src="/frontend/images/bg-form.png" alt="" class="background-form">
     </div>
         <div class="section-form">
             <div class="form-login text-center">
                 <h1>{{ __('Verify Your Email Address')}}</h1>
-                    <img src="{{ url("frontend/images/ic-verifmail.png")}}" alt="">
+                    <img src="/frontend/images/ic-verifmail.png" alt="">
                             @if (session('resent'))
                                 <div class="alert alert-success" role="alert">
                                     <h3>{{ __('A fresh verification link has been sent to your email address.') }}</h3>

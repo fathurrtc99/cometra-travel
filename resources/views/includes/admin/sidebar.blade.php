@@ -2,7 +2,7 @@
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
   <!-- Sidebar - Brand -->
-  <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('dashboard') }}">
+  <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('dashboard', [], false) }}">
     <div class="sidebar-brand-text mx-3">
       ADMIN COMETRA
     </div>
@@ -13,25 +13,25 @@
 
   <!-- Nav Item - Dashboard -->
   <li class="nav-item">
-    <a class="nav-link" href="{{ route('dashboard') }}">
+    <a class="nav-link" href="{{ route('dashboard', [], false) }}">
       <i class="fas fa-fw fa-tachometer-alt"></i>
       <span>Dashboard</span></a>
   </li>
 
   <li class="nav-item">
-    <a class="nav-link" href="{{ route('travel-package.index') }}">
+    <a class="nav-link" href="{{ route('travel-package.index', [], false) }}">
       <i class="fas fa-fw fa-hotel"></i>
       <span>Paket Travel</span></a>
   </li>
 
   <li class="nav-item">
-    <a class="nav-link" href="{{ route('gallery.index') }}">
+    <a class="nav-link" href="{{ route('gallery.index', [], false) }}">
       <i class="fas fa-fw fa-images"></i>
       <span>Galeri Travel</span></a>
   </li>
 
   <li class="nav-item">
-    <a class="nav-link" href="{{ route('transaction.index')}}">
+    <a class="nav-link" href="{{ route('transaction.index', [], false) }}">
       <i class="fas fa-fw fa-dollar-sign"></i>
       <span>Transaksi</span></a>
   </li>

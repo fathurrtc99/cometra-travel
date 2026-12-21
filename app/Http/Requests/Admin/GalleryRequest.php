@@ -25,7 +25,7 @@ class GalleryRequest extends FormRequest
     {
         return [
             'travel_packages_id' => 'required|integer|exists:travel_packages,id',
-            'image' => 'required|image',
+            'image' => $this->isMethod('post') ? 'required|image' : 'nullable|image',
         ];
     }
 }

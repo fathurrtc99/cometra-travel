@@ -1,8 +1,8 @@
 <!-- Navbar -->
 <div class="container">
     <nav class="row navbar navbar-expand-lg navbar-light bg-white">
-      <a class="navbar-brand" href="{{ route('home') }}">
-        <img src="{{ url('frontend/images/logotravel.png') }}" alt="logo ComeTra" />
+      <a class="navbar-brand" href="{{ route('home', [], false) }}">
+        <img src="/frontend/images/logotravel.png" alt="logo ComeTra" />
       </a>
       <button
         class="navbar-toggler navbar-toggler-right"
@@ -44,37 +44,35 @@
 
         @guest
             <!-- Mobile button -->
-        <form class="form-inline d-sm-block d-md-none">
-            <button class="btn btn-login my-2 my-sm-0" type="button"
-            onclick="event.preventDefault(); location.href='{{ url('/login')}}';">
-              Masuk
-            </button>
-          </form>
+        <div class="form-inline d-sm-block d-md-none">
+          <a class="btn btn-login my-2 my-sm-0" href="{{ route('login', [], false) }}">
+            Masuk
+          </a>
+        </div>
 
           <!-- Desktop Button -->
-          <form class="form-inline my-2 my-lg-0 d-none d-md-block">
-            <button class="btn btn-login btn-navbar-right my-2 my-sm-0 px-4" type="button"
-            onclick="event.preventDefault(); location.href='{{ url('/login')}}';">
+          <div class="form-inline my-2 my-lg-0 d-none d-md-block">
+            <a class="btn btn-login btn-navbar-right my-2 my-sm-0 px-4" href="{{ route('login', [], false) }}">
               Masuk
-            </button>
-          </form>
+            </a>
+          </div>
         @endguest
 
 
         @auth
         <!-- Mobile button -->
-        <form class="form-inline d-sm-block d-md-none" action="{{('logout')}}" method="POST">
+        <form class="form-inline d-sm-block d-md-none" action="{{ route('logout', [], false) }}" method="POST">
+            @csrf
             <button class="btn btn-login my-2 my-sm-0" type="submit">
-                @csrf
               Keluar
             </button>
           </form>
 
 
           <!-- Desktop Button -->
-          <form class="form-inline my-2 my-lg-0 d-none d-md-block" action="{{('logout')}}" method="POST">
+          <form class="form-inline my-2 my-lg-0 d-none d-md-block" action="{{ route('logout', [], false) }}" method="POST">
+            @csrf
             <button class="btn btn-login btn-navbar-right my-2 my-sm-0 px-4" type="submit">
-                @csrf
               Keluar
             </button>
           </form>

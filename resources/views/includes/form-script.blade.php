@@ -1,1 +1,1 @@
-<script src="{{ url('frontend/scripts/pw-field.js')}}"></script>
+<script src="/frontend/scripts/pw-field.js"></script>

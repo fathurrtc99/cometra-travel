@@ -5,7 +5,7 @@
 @section('content')
 <main class="section d-flex bg-white">
     <div class="background-form">
-        <img src="{{ url('frontend/images/bg-form.png')}}" alt="" class="background-form sticky">
+        <img src="/frontend/images/bg-form.png" alt="" class="background-form sticky">
     </div>
         <div class="section-form">
             <div class="form-login pl-2">
@@ -13,7 +13,7 @@
                 <h4 class="text-muted text-center">{{ __('Create New Account')}}</h4>
               <div class="card card-lgn border-light bg-white">
                 <div class="card-body card-body-form card-form">
-                    <form action="{{ route('register') }}" method="POST" class="form-page" style="max-width:100%;margin:auto">
+                    <form action="{{ route('register', [], false) }}" method="POST" class="form-page" style="max-width:100%;margin:auto">
                         @csrf
                       <div class="input-container">
                         <i class="fa fa-user icon"></i>
@@ -67,7 +67,7 @@
                       <button type="submit" class="btn btn-block btn-register">{{ __('Register')}}</button>
                     </form>
                     <div class="forgot-text text-center">
-                      <h3>{{ __('Already A Member?') }} <a href="{{ route('login')}}">{{ __(' Sign In') }}</a></h3>
+                      <h3>{{ __('Already A Member?') }} <a href="{{ route('login', [], false) }}">{{ __(' Sign In') }}</a></h3>
                     </div>
                 </div>
               </div>
