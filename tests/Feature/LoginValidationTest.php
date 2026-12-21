@@ -31,6 +31,25 @@ class LoginValidationTest extends TestCase
         }
     }
 
+    public function test_admin_is_redirected_to_the_admin_dashboard_after_login()
+    {
+        $admin = User::create([
+            'name' => 'Login Admin',
+            'username' => 'login-admin',
+            'email' => 'login-admin@example.com',
+            'password' => Hash::make('valid-password'),
+        ]);
+        $admin->roles = 'ADMIN';
+        $admin->save();
+
+        $this->post('/login', [
+            'login' => $admin->username,
+            'password' => 'valid-password',
+        ])->assertRedirect('/admin');
+
+        $this->assertAuthenticatedAs($admin);
+    }
+
     public function test_failed_login_uses_the_same_popup_for_unknown_user_and_wrong_password()
     {
         User::create([

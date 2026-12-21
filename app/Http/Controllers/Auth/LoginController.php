@@ -54,6 +54,13 @@ class LoginController extends Controller
             ->with('login_error', 'Username atau password salah.');
     }
 
+    protected function authenticated(Request $request, $user)
+    {
+        if ($user->roles === 'ADMIN') {
+            return redirect()->to(route('dashboard', [], false));
+        }
+    }
+
     /**
      * Create a new controller instance.
      *
